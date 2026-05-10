@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login System</title>
+</head>
+<body>
+  <h2>Login Page</h2>
+
+  <input id="user" placeholder="Username" value="khushi"><br><br>
+  <input id="pass" type="password" placeholder="Password"><br><br>
+
+  <button onclick="login()">Login</button>
+
+  <div id="otpSection" style="display:none;">
+    <h3>Enter OTP (1234)</h3>
+    <input id="otp" placeholder="OTP">
+    <button onclick="verify()">Verify</button>
+  </div>
+
+  <h3 id="msg"></h3>
+
+<script>
+function login(){
+  document.getElementById("otpSection").style.display="block";
+  document.getElementById("msg").innerText="OTP sent (demo: 1234)";
+}
+
+function verify(){
+  let otp = document.getElementById("otp").value;
+  if(otp=="1234"){
+    document.getElementById("msg").innerText="Login Successful!";
+  } else {
+    document.getElementById("msg").innerText="Wrong OTP";
+  }
+}
+</script>
+
+</body>
+</html>
